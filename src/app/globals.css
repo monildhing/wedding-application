@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* -----------------------------------------------------------------------------
+   Design tokens — premium Indian wedding palette
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-maroon: #702b35;
+  --color-maroon-dark: #5a222a;
+  --color-maroon-50: #f8eff0;
+  --color-burgundy: #913f4b;
+  --color-gold: #c5a46d;
+  --color-gold-dark: #8a6a35;
+  --color-gold-light: #efe4cf;
+  --color-gold-50: #faf5ec;
+  --color-ivory: #f8f4ec;
+  --color-cream: #fffdf9;
+  --color-sage: #84917a;
+  --color-sage-dark: #4f5c46;
+  --color-sage-light: #e6eae1;
+  --color-rose: #ead5d5;
+  --color-rose-light: #f6ecec;
+  --color-charcoal: #393433;
+  --color-muted: #6c6360;
+  --color-subtle: #948a85;
+  --color-line: #e8dfd1;
+  --color-line-strong: #d9cbb4;
+  --color-danger: #a8322d;
+  --color-danger-light: #f8e5e3;
+  --color-info: #3f5f7a;
+  --color-info-light: #e6edf3;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Chart-only steps (validated for CVD separation on the cream surface) */
+  --color-chart-yes: #5b8c4a;
+  --color-chart-no: #8e3d6b;
+  --color-chart-maybe: #c7902c;
+  --color-chart-track: #efe8dc;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(57 52 51 / 0.04), 0 10px 30px -18px rgb(112 43 53 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(57 52 51 / 0.05), 0 18px 40px -20px rgb(112 43 53 / 0.28);
+  --shadow-inset-gold: inset 0 0 0 1px rgb(197 164 109 / 0.45);
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-sheet-up: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* -----------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Cormorant defaults to old-style figures; lining figures keep room numbers, times and dates easy to read. */
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+
+  ::selection {
+    background: rgb(197 164 109 / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  dialog::backdrop {
+    background: rgb(40 22 25 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Reusable surfaces & ornaments
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Soft ivory "paper" with a barely-there gold dot grain */
+  .paper {
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(197 164 109 / 0.11) 1px, transparent 0),
+      radial-gradient(ellipse at top, rgb(255 253 249 / 0.9), transparent 60%);
+    background-size:
+      22px 22px,
+      100% 100%;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-cream;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Double gold rule used on invitation cards */
+  .invitation-frame {
+    position: relative;
+    border: 1px solid rgb(197 164 109 / 0.55);
+  }
+  .invitation-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgb(197 164 109 / 0.3);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-dark;
+  }
+
+  .display-names {
+    @apply font-serif font-medium text-maroon;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .table-base {
+    @apply w-full text-sm;
+  }
+  .table-base th {
+    @apply px-4 py-3 text-left text-[11px] font-semibold tracking-[0.12em] text-muted uppercase whitespace-nowrap;
+  }
+  .table-base td {
+    @apply px-4 py-3 align-middle;
+  }
+  .table-base tbody tr {
+    @apply border-t border-line transition-colors;
+  }
+  .table-base tbody tr:hover {
+    background: rgb(248 244 236 / 0.6);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
