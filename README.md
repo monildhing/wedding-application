@@ -78,8 +78,8 @@ Set the variables from `.env.example`. `NEXT_PUBLIC_SITE_URL` must be your publi
 
 **Scheduled sending.** Scheduled campaigns and automatic retries need `GET /api/cron/messages` to run every few minutes, called with `Authorization: Bearer $CRON_SECRET`.
 
-- **Vercel Pro**: `vercel.json` already schedules it every 10 minutes. Vercel sends the secret automatically when `CRON_SECRET` is set.
-- **Vercel Hobby**: Hobby only allows daily cron jobs, so the deploy fails with this `vercel.json`. Delete the `crons` entry and use the included GitHub Actions workflow (`.github/workflows/scheduled-messages.yml`). Add the repository secrets `SITE_URL` and `CRON_SECRET`.
+- **GitHub Actions (default, works with Vercel Hobby)**: the included workflow (`.github/workflows/scheduled-messages.yml`) calls it every 10 minutes. Add the repository secrets `SITE_URL` and `CRON_SECRET`.
+- **Vercel Pro**: you can use Vercel Cron instead. Add a `vercel.json` with `{ "crons": [{ "path": "/api/cron/messages", "schedule": "*/10 * * * *" }] }`. Vercel sends the secret automatically when `CRON_SECRET` is set. Hobby only allows daily cron jobs, so don't add it there.
 - **Other hosts**: any scheduler that can make an HTTPS request will work, such as cron or cron-job.org.
 
 "Send now" campaigns start sending straight away without the cron. The first 120 messages go out at once; the rest continue from the campaign page or on the next scheduled run.
